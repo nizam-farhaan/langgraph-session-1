@@ -1,5 +1,13 @@
 .venv/
 __pycache__/
 .pytest_cache/
-.env
 *.pyc
+
+# Secrets: your Gemini key lives here
+.env
+
+# Files the examples create while running
+progress.json
+*.db
+*.db-shm
+*.db-wal

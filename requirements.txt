@@ -1,2 +1,4 @@
 langgraph>=1.2,<2
-pytest>=8
+langgraph-checkpoint-sqlite>=3
+google-genai>=1.0
+python-dotenv>=1.0
