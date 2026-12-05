@@ -66,6 +66,7 @@ def handle_ticket(ticket: str) -> str:
     # PROBLEM 1 - Saving progress is all manual.
     # After every step we must save, and on start-up we must work out
     # which steps are already done. Every step needs an "if not done yet" check.
+    # See progress.example.json for what the saved file looks like mid-run.
     progress = load()
     if progress.get("ticket") != ticket:
         progress = {"ticket": ticket}

@@ -71,6 +71,18 @@ Steps 1 and 2 are just function calls. Steps 3 to 5 (the loop, the wait, and not
 | 3 | You cannot really pause | `input()` freezes the program. A web app has no terminal, and a manager may answer hours later |
 | 4 | The flow is hidden | The diagram above exists only in your head. In the code it is scattered across `if`s and `while`s |
 
+**What the hand-made save file looks like.** `01` writes `progress.json` after every step. [`progress.example.json`](progress.example.json) shows it for a run stopped at the manager question:
+
+```json
+{
+  "ticket": "I was charged twice for order #123. Please refund me.",
+  "category": "refund",
+  "reply": "We apologize for being charged twice for order #123, ... Support Team"
+}
+```
+
+`category` and `reply` are saved, but there is no `approved` key yet. On the next run, `01` sees which keys exist, skips `classify` and drafting, and asks the manager again. Each key is added by hand-written `save()` and `if "x" not in progress` code. (Try it: press `Ctrl+C` at the manager prompt, then run `01` again.)
+
 None of these are LLM problems. They are **workflow** problems, and every agent or multi-step LLM app runs into them.
 
 ---
@@ -381,6 +393,7 @@ graph.invoke({"text": "hi", "log": []}, config)          # 5. run
 ```
 llm.py                          ask_gemini(prompt): the only code that calls Gemini
 01_the_problem.py               the bot in plain Python, with the problems marked
+progress.example.json           what 01's hand-made save file looks like mid-run
 02_first_graph.py               state, nodes, edges, reducer
 03_branching_and_loops.py       conditional edges, loop, recursion limit
 04_memory_and_approval.py       checkpointer, thread, interrupt, Command
